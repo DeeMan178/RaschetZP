@@ -167,6 +167,10 @@
     </div>
 
     <script>
+        // Прячем служебную плашку, как только JS заработал.
+        // Если браузер блокирует скрипты, плашка останется видимой (красная) — это и есть сигнал.
+        (function() { var dbg = document.getElementById('debug-status'); if (dbg) dbg.style.display = 'none'; })();
+
         window.calcAll = function() {
             try {
                 var val = function(id) {
@@ -228,15 +232,12 @@
                     }
                 } catch(e) {}
             } catch(error) {
-                document.getElementById('debug-status').innerText = 'Ошибка расчета: ' + error.message;
+                var dbg = document.getElementById('debug-status');
+                if (dbg) { dbg.style.display = 'block'; dbg.style.color = '#ff5252'; dbg.innerText = 'Ошибка расчета: ' + error.message; }
             }
         };
 
         window.onload = function() {
-            var status = document.getElementById('debug-status');
-            status.innerText = 'JS РАБОТАЕТ ✓';
-            status.style.color = '#4caf50';
-            
             try {
                 var store = window['localStorage'];
                 if (store && store.getItem('z_mon')) {
